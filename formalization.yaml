@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Auslander–Reiten Conjecture for Commutative Noetherian Normal Domains (Kimura 2023/2026) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization proving the Auslander–Reiten conjecture
+    for commutative Noetherian normal domains: if R is a commutative Noetherian normal domain and
+    M is a finitely generated R-module with Ext^i_R(M, R) = 0 and Ext^i_R(M, M) = 0 for all i > 0,
+    then M is a projective R-module. This matches AuslanderReiten.auslander_reiten.variants.normal
+    from google-deepmind/formal-conjectures verbatim in both namespace and type (including universe
+    polymorphism). Following Kaito Kimura (arXiv:2304.03956; Israel J. Math. 274 (2026), 441–453),
+    the proof reduces by localization, dimension ≤ 1 (PID/Dedekind), prime-height induction, depth
+    ≥ 2, and iterated reflexive syzygies to the punctured-spectrum-free local case; instead of
+    completions, Cohen's structure theorem, and dualizing complexes, the punctured case is settled
+    directly via an elementary chain W_0 = R, W_{r+1} = W_r[1/x_{r+1}]/W_r along a maximal regular
+    sequence modeling top local cohomology, combined with Ext shifting, a socle element in W_t,
+    and a trace criterion showing the dual syzygy is free. This proves only the commutative normal
+    domain theorem and does not affect the general commutative Noetherian conjecture (open) or the
+    non-commutative Artin algebra conjecture (false).
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.AC", "math.KT"]
+  msc2020: ["13D07", "13C10", "13H10", "13B22"]
+
+sources:
+  - title: "Auslander–Reiten conjecture for normal rings"
+    authors:
+      - "Kaito Kimura"
+    id: "doi:10.1007/s11856-025-2877-0"
+    type: "paper"
+    location: "https://doi.org/10.1007/s11856-025-2877-0"
+    relationship: "adapts"
+    note: >-
+      Published in Israel J. Math. 274 (2026), no. 1, 441–453 (preprint arXiv:2304.03956v1,
+      https://arxiv.org/abs/2304.03956v1). Proves the Auslander–Reiten conjecture for normal rings.
+      Our Lean 4 formalization adapts Kimura's localization, prime-height induction, depth ≥ 2,
+      and reflexive syzygy reduction, and replaces the completion/dualizing-complex argument in
+      Theorem 2.4 / Corollary 2.5 with a direct regular-sequence local-cohomology chain.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On a generalized version of the Nakayama conjecture"
+    authors:
+      - "Maurice Auslander"
+      - "Idun Reiten"
+    id: "doi:10.1090/S0002-9939-1975-0389977-6"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0002-9939-1975-0389977-6"
+    relationship: "background"
+    note: >-
+      Original 1975 paper (Proc. Amer. Math. Soc. 52, 69–74) introducing the Auslander–Reiten
+      conjecture.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On a conjecture of Auslander and Reiten"
+    authors:
+      - "Craig Huneke"
+      - "Graham J. Leuschke"
+    id: "doi:10.1016/j.jalgebra.2003.07.018"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jalgebra.2003.07.018"
+    relationship: "background"
+    note: >-
+      Proved the commutative Auslander–Reiten conjecture for locally excellent Cohen–Macaulay
+      normal rings containing Q (J. Algebra 275 (2004), 781–790; arXiv:math/0305001).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The Auslander–Reiten conjecture for Gorenstein rings"
+    authors:
+      - "Tokuji Araya"
+    id: "doi:10.1090/S0002-9939-08-09757-8"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0002-9939-08-09757-8"
+    relationship: "background"
+    note: >-
+      Proved the Auslander–Reiten conjecture for Gorenstein normal rings (Proc. Amer. Math. Soc.
+      137 (2009), 1941–1944).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Maximal Cohen–Macaulay tensor products and vanishing of Ext modules"
+    authors:
+      - "Kaito Kimura"
+      - "Yuya Otake"
+      - "Ryo Takahashi"
+    id: "doi:10.1112/blms.12697"
+    type: "paper"
+    location: "https://doi.org/10.1112/blms.12697"
+    relationship: "background"
+    note: >-
+      Proved the Auslander–Reiten conjecture for Cohen–Macaulay normal rings (Bull. Lond. Math.
+      Soc. 54 (2022), no. 6, 2456–2468).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Paper/AuslanderReiten.lean"
+    relationship: "builds-on"
+    note: >-
+      The theorem statement AuslanderReiten.auslander_reiten.variants.normal matches
+      google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/35509"
+    relationship: "adapts"
+    note: >-
+      AuslanderReitenNormal/Proof.lean ports the complete 1,381-line proof submitted in
+      lefttosolve2/open-math-agents PR #35509 (commit 5595255a4) from Lean 4.33.1 to Lean
+      4.35.0-rc2.
+
+status:
+  scope: >-
+    Proves AuslanderReiten.auslander_reiten.variants.normal in full without sorry, native_decide,
+    or custom axioms: every finitely generated module M over a commutative Noetherian normal
+    domain R (in any universe u) with Ext^i_R(M, R) = 0 and Ext^i_R(M, M) = 0 for all i > 0 is
+    projective. Applies only to commutative Noetherian normal domains.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra", "claude-fable-5-2", "gemini-4-neon"]
+      framework: "Multi-model Lean 4 orchestration"
+      tool_setup: >-
+        Two-phase multi-model Lean 4 formalization under human direction:
+        Phase 1 (GPT-6.2 Astra) built the Ext localization denominator-clearing lemmas, dimension
+        <= 1 (PID/Dedekind) case, finite projective dimension case, depth >= 2 for normal local
+        domains of Krull dimension > 1, prime-height induction, and iterated reflexive syzygy
+        reduction to the punctured-spectrum-free local case (639 lines);
+        Phase 2 (Claude Fable 5.2) eliminated completions, Cohen's structure theorem, and dualizing
+        complexes by constructing an elementary local-cohomology chain along a maximal regular
+        sequence, proving Ext shifting, socle existence, and the trace criterion for freeness of
+        the dual syzygy to close PuncturedCase unconditionally (1,381 lines total);
+        coordination, upstream statement audit, Lean 4.35.0-rc2 packaging, and independent
+        verification by Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-28"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer coordinated the regular-sequence local-cohomology proof route, enforced
+        zero-sorry and standard-axiom constraints, audited exact statement correspondence with
+        google-deepmind/formal-conjectures, and ran independent kernel and comparator checks.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The theorem declaration AuslanderReiten.auslander_reiten.variants.normal matches
+    google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim
+    in namespace, name, universe polymorphism, and type. No hypotheses were added, strengthened,
+    or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "AuslanderReiten"
+  statements:
+    - source: "Kimura (2023/2026) / FormalConjectures Paper/AuslanderReiten.lean"
+      lean: "AuslanderReiten.auslander_reiten.variants.normal"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature, universe polymorphism, and declaration name of
+        AuslanderReiten.auslander_reiten.variants.normal from
+        FormalConjectures/Paper/AuslanderReiten.lean at commit
+        f606af160664c5a10952e9a957b100a1cd45bbeb; proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and the theorem statement
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
