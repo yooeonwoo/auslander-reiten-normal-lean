@@ -1,0 +1,48 @@
+{
+  "title": "Auslander–Reiten Conjecture for Commutative Noetherian Normal Domains (Kimura 2023/2026) in Lean 4",
+  "description": "<p>A complete, sorry-free Lean 4 / Mathlib formalization proving the Auslander–Reiten conjecture for commutative Noetherian normal domains: if R is a commutative Noetherian normal domain and M is a finitely generated R-module with Ext^i_R(M, R) = 0 and Ext^i_R(M, M) = 0 for all i &gt; 0, then M is a projective R-module. This matches AuslanderReiten.auslander_reiten.variants.normal from google-deepmind/formal-conjectures verbatim in both namespace and type (including universe polymorphism). Following Kaito Kimura (arXiv:2304.03956; Israel J. Math. 274 (2026), 441–453), the proof reduces by localization, dimension ≤ 1 (PID/Dedekind), prime-height induction, depth ≥ 2, and iterated reflexive syzygies to the punctured-spectrum-free local case; instead of completions, Cohen's structure theorem, and dualizing complexes, the punctured case is settled directly via an elementary chain W_0 = R, W_{r+1} = W_r[1/x_{r+1}]/W_r along a maximal regular sequence modeling top local cohomology, combined with Ext shifting, a socle element in W_t, and a trace criterion showing the dual syzygy is free. This proves only the commutative normal domain theorem and does not affect the general commutative Noetherian conjecture (open) or the non-commutative Artin algebra conjecture (false).</p>\n<p>Palomar registry record: <a href=\"https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000081&amp;version=1\">PALOMAR-2026-11-28-000081</a> (version 1), registered at source commit <code>7cba7ed4300d97a8c1b6c3d2cbe0df67acb68a62</code>. Release v1.0.0 adds only the citation metadata files (.zenodo.json, CITATION.cff) on top of that commit; the Lean sources are unchanged.</p>\n<p>Classification: arXiv math.AC, math.KT; MSC2020 13D07, 13C10, 13H10, 13B22.</p>\n<p>Sources: Kaito Kimura, “Auslander–Reiten conjecture for normal rings” (https://doi.org/10.1007/s11856-025-2877-0) [adapted]; Maurice Auslander, Idun Reiten, “On a generalized version of the Nakayama conjecture” (https://doi.org/10.1090/S0002-9939-1975-0389977-6) [background]; Craig Huneke, Graham J. Leuschke, “On a conjecture of Auslander and Reiten” (https://doi.org/10.1016/j.jalgebra.2003.07.018) [background]; Tokuji Araya, “The Auslander–Reiten conjecture for Gorenstein rings” (https://doi.org/10.1090/S0002-9939-08-09757-8) [background]; Kaito Kimura, Yuya Otake, Ryo Takahashi, “Maximal Cohen–Macaulay tensor products and vanishing of Ext modules” (https://doi.org/10.1112/blms.12697) [background].</p>\n<p>Developed with AI assistance under human direction; models, tooling and contributor roles are documented in the automation section of formalization.yaml and in the README.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Yoo, Eonwoo",
+      "orcid": "0009-0007-9145-8904"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "formalized mathematics",
+    "Auslander–Reiten conjecture",
+    "commutative algebra",
+    "normal domains"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.1007/s11856-025-2877-0",
+      "relation": "isDerivedFrom"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0002-9939-1975-0389977-6",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jalgebra.2003.07.018",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0002-9939-08-09757-8",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/blms.12697",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000081&version=1",
+      "relation": "isDescribedBy"
+    }
+  ]
+}
