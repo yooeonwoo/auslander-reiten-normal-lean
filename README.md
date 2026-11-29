@@ -1,5 +1,7 @@
 # Auslander–Reiten Conjecture for Commutative Noetherian Normal Domains in Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642415.svg)](https://doi.org/10.5281/zenodo.24642415)
+
 A complete, sorry-free Lean 4 (`v4.35.0-rc2` / Mathlib `v4.35.0-rc2`) formalization of Kaito Kimura's theorem (*Auslander–Reiten conjecture for normal rings*, `arXiv:2304.03956`; *Israel J. Math.* **274** (2026), no. 1, 441–453):
 
 > **Theorem (`AuslanderReiten.auslander_reiten.variants.normal`).**
